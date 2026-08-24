@@ -144,7 +144,7 @@ def obtener_estado(tablero, jugador):
 
 
 def imprimir_tablero(tablero):
-    """Imprime el tablero con números de filas y columnas.
+    """Imprime el tablero con números de filas y columnas alineados.
 
     Args:
         tablero (list[list[str]]): Estado actual del tablero.
@@ -152,18 +152,23 @@ def imprimir_tablero(tablero):
     Returns:
         None: La función únicamente imprime el tablero en pantalla.
     """
-    for columna in range(1, len(tablero) + 1):
-        print(columna, end=" ")
+    n = len(tablero)
+    ancho = len(str(n))
+
+    print(" " * (ancho + 1), end="")
+
+    for columna in range(1, n + 1):
+        print(f"{columna:>{ancho}}", end=" ")
+
     print()
 
     for numero_fila, fila in enumerate(tablero, start=1):
-        print(numero_fila, end=" ")
+        print(f"{numero_fila:>{ancho}}", end=" ")
 
         for casilla in fila:
-            print(casilla, end=" ")
+            print(f"{casilla:>{ancho}}", end=" ")
 
         print()
-
 
 def pedir_tamano_tablero():
     """Solicita y valida el tamaño del tablero de Attax.
