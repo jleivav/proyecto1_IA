@@ -1,39 +1,39 @@
 # Ataxx
 
-Juego de estrategia por turnos en consola, desarrollado en equipo para Fundamentos de Inteligencia Artificial. Incluye un agente que usa minimax con poda alfa-beta.
+A console implementation of the turn-based strategy game, built as a team project for an artificial intelligence course. Play against another person or a minimax agent with alpha-beta pruning.
 
-## Tecnologías
+## Tech stack
 
-Python 3 y su biblioteca estándar (`math`, `unittest`). No requiere instalar dependencias externas.
+Python 3 and its standard library (`math` and `unittest`). No external dependencies.
 
-## Funcionalidades
+## Features
 
-- Tablero configurable de al menos 5 × 5.
-- Modos: dos personas, agente como jugador A o agente como jugador B.
-- Profundidad de búsqueda configurable: se recomienda empezar con 2.
-- La heurística combina la diferencia de fichas y la movilidad.
+- Configurable board size, starting at 5 × 5.
+- Three game modes: two human players, the agent as player A, or the agent as player B.
+- Adjustable search depth; start with 2.
+- An evaluation function based on piece count and mobility.
 
-## Inicio rápido
+## Quick start
 
-Desde la raíz del repositorio:
+From the repository root:
 
 ```bash
 python main.py
 ```
 
-Elige el tamaño del tablero y el modo de juego. Si juegas contra el agente, la consola también solicita la profundidad de búsqueda. Para mover una ficha, ingresa las coordenadas de origen y destino cuando el programa las pida.
+Choose a board size and a game mode. If you play against the agent, enter a search depth. To make a move, enter the source and destination coordinates when prompted.
 
-## Estructura del proyecto
+## Project structure
 
-| Archivo | Contenido |
+| File | Purpose |
 | --- | --- |
-| [`main.py`](main.py) | Reglas, partida por consola y agente. |
-| [`test_ataxx.py`](test_ataxx.py) | Pruebas de reglas, partidas y búsqueda. |
+| [`main.py`](main.py) | Game rules, console interface, and AI agent. |
+| [`test_ataxx.py`](test_ataxx.py) | Tests for rules, search, and console gameplay. |
 
-## Pruebas y comprobaciones
+## Tests
 
 ```bash
 python -B -m unittest -v test_ataxx
 ```
 
-La suite compara el agente alfa-beta con una implementación de referencia de minimax sin poda, además de comprobar reglas y partidas por consola.
+The suite checks game rules and full console games, and compares alpha-beta search with an unpruned minimax reference.
